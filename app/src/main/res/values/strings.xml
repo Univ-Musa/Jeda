@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Jeda</string>
+    <string name="app_tagline">Waktu Sholat &amp; Dzikir</string>
+
+    <!-- Navigasi Bawah -->
+    <string name="nav_sholat">Sholat</string>
+    <string name="nav_dzikir">Dzikir</string>
+    <string name="nav_riwayat">Riwayat</string>
+
+    <!-- Jadwal Sholat -->
+    <string name="default_city">Jakarta</string>
+    <string name="pilih_kota">Ganti Kota</string>
+    <string name="memuat_jadwal">Memuat jadwal sholat…</string>
+    <string name="jadwal_berikutnya">Sholat Berikutnya</string>
+    <string name="jadwal_harian">Jadwal Hari Ini</string>
+    <string name="refresh">Segarkan</string>
+
+    <!-- Dzikir -->
+    <string name="tasbih_digital">Tasbih Digital</string>
+    <string name="ketuk_untuk_hitung">Ketuk area ini untuk menghitung</string>
+    <string name="reset">Reset</string>
+    <string name="simpan">Simpan</string>
+    <string name="target_format">Target: %1$d</string>
+    <string name="daftar_dzikir">Daftar Dzikir Harian</string>
+
+    <!-- Riwayat -->
+    <string name="riwayat_dzikir">Riwayat Dzikir</string>
+    <string name="total_dzikir">Total Dzikir Tercatat</string>
+    <string name="tambah_riwayat">Tambah Catatan</string>
+    <string name="hapus_semua">Hapus Semua</string>
+    <string name="riwayat_kosong">Belum ada catatan dzikir.\nSelesaikan dzikir di tab Dzikir atau tambahkan catatan manual.</string>
+</resources>

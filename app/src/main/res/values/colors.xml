@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Palet Utama Jeda -->
+    <color name="primary">#0F5132</color>
+    <color name="primary_dark">#0A3622</color>
+    <color name="primary_light">#E8F5EE</color>
+    <color name="primary_container">#D1E9DC</color>
+
+    <color name="accent">#C9A227</color>
+    <color name="accent_soft">#FAF3DC</color>
+
+    <color name="background">#F5F7F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#EEF2EF</color>
+
+    <color name="text_primary">#1A2421</color>
+    <color name="text_secondary">#5C6B66</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="divider">#E0E7E3</color>
+    <color name="danger">#B42318</color>
+    <color name="danger_soft">#FEECEB</color>
+</resources>
