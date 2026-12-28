@@ -1,6 +1,7 @@
 package id.musa.jeda.fragment;
 
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
@@ -8,12 +9,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -37,8 +38,22 @@ import id.musa.jeda.model.JadwalItem;
 
 public class JadwalFragment extends Fragment {
 
-    private EditText etKota;
-    private Button btnAmbilJadwal;
+    private static final String[] DAFTAR_KOTA = {
+            "Jakarta",
+            "Bandung",
+            "Surabaya",
+            "Yogyakarta",
+            "Semarang",
+            "Medan",
+            "Makassar",
+            "Palembang",
+            "Denpasar",
+            "Balikpapan",
+            "Malang",
+            "Solo"
+    };
+
+    private Button btnPilihKota;
     private TextView tvKota, tvTanggal, tvStatus;
     private RecyclerView rvJadwal;
 
@@ -57,49 +72,51 @@ public class JadwalFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        etKota = view.findViewById(R.id.etKota);
-        btnAmbilJadwal = view.findViewById(R.id.btnAmbilJadwal);
+        btnPilihKota = view.findViewById(R.id.btnPilihKota);
         tvKota = view.findViewById(R.id.tvKota);
         tvTanggal = view.findViewById(R.id.tvTanggal);
         tvStatus = view.findViewById(R.id.tvStatus);
         rvJadwal = view.findViewById(R.id.rvJadwal);
 
-        // Setup RecyclerView
         jadwalAdapter = new JadwalAdapter(listJadwal);
         rvJadwal.setLayoutManager(new LinearLayoutManager(getContext()));
         rvJadwal.setAdapter(jadwalAdapter);
 
-        // SharedPreferences untuk simpan kota terakhir
         prefs = requireContext().getSharedPreferences("jeda_prefs", Context.MODE_PRIVATE);
         String kotaTerakhir = prefs.getString("kota", "Jakarta");
-        etKota.setText(kotaTerakhir);
         tvKota.setText("Kota: " + kotaTerakhir);
 
-        // Tampilkan jadwal terakhir jika ada di SharedPreferences
         String jsonTerakhir = prefs.getString("jadwal_json", null);
         if (jsonTerakhir != null) {
             tampilkanJadwal(jsonTerakhir, "Data tersimpan");
         }
 
-        // Ambil data terbaru saat fragment dibuka
         ambilData(kotaTerakhir);
 
-        // Tombol Cari
-        btnAmbilJadwal.setOnClickListener(new View.OnClickListener() {
+        btnPilihKota.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String kota = etKota.getText().toString().trim();
-                if (kota.isEmpty()) {
-                    kota = "Jakarta";
-                }
-                prefs.edit().putString("kota", kota).apply();
-                tvKota.setText("Kota: " + kota);
-                ambilData(kota);
+                tampilkanDialogKota();
             }
         });
     }
 
-    // Mengambil jadwal sholat menggunakan Volley StringRequest (sama seperti Praktikum8Volley)
+    private void tampilkanDialogKota() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Pilih Kota")
+                .setItems(DAFTAR_KOTA, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        String kota = DAFTAR_KOTA[which];
+                        prefs.edit().putString("kota", kota).apply();
+                        tvKota.setText("Kota: " + kota);
+                        ambilData(kota);
+                    }
+                })
+                .setNegativeButton("Batal", null)
+                .show();
+    }
+
     private void ambilData(String kota) {
         tvStatus.setText("Sedang mengambil data...");
 

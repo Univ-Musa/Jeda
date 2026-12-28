@@ -5,7 +5,6 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- Kotak Tasbih Sederhana -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -51,7 +50,6 @@
             android:textSize="13sp" />
     </LinearLayout>
 
-    <!-- Tombol Tasbih -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -71,20 +69,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:backgroundTint="@color/text_secondary"
             android:text="Reset" />
-
-        <Button
-            android:id="@+id/btnSimpanDzikir"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_weight="1"
-            android:backgroundTint="@color/accent"
-            android:text="Simpan"
-            android:textColor="@color/text_primary" />
     </LinearLayout>
 
     <TextView
@@ -97,7 +84,6 @@
         android:textSize="15sp"
         android:textStyle="bold" />
 
-    <!-- Daftar Dzikir (RecyclerView) -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvDzikir"
         android:layout_width="match_parent"

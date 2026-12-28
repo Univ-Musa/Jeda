@@ -13,3 +13,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Presentasi, naskah, & materi dosen lokal (tidak di-push ke GitHub)
+*.ppt
+*.pptx
+*.pdf
+~$*
+DOC PELAJARAN DARI DOSEN yang bisa saya dapat/
